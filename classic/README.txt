@@ -1,0 +1,1 @@
+Alpha 10: rebuilt indexed skinning from original VVD/VTX; decoded MDL/ANI clips at source FPS. Experimental, no original textures or Source IK runtime. Start: python -m http.server 8080 --bind 127.0.0.1

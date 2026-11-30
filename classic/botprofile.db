@@ -1,0 +1,78 @@
+Template Sniper
+	WeaponPreference = awp
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+	WeaponPreference = famas
+	WeaponPreference = galil
+End
+Template Rifle
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+	WeaponPreference = famas
+	WeaponPreference = galil
+End
+Template Normal
+	Skill = 50
+	Aggression = 50
+	ReactionTime = 0.55
+	TeamWork = 60
+	Difficulty = NORMAL
+End
+Normal+Sniper 1
+End
+Normal+Sniper 2
+End
+Normal+Sniper 3
+End
+Normal+Sniper 4
+End
+Normal+Rifle 5
+End
+Normal+Rifle 6
+End
+Normal+Rifle 7
+End
+Normal+Rifle 8
+End
+Normal+Rifle 9
+End
+Normal+Rifle 10
+End
+Normal+Rifle 11
+End
+Normal+Rifle 12
+End
+Normal+Rifle 13
+End
+Normal+Rifle 14
+End
+Normal+Rifle 15
+End
+Normal+Rifle 16
+End
+Normal+Rifle 17
+End
+Normal+Rifle 18
+End
+Normal+Rifle 19
+End
+Normal+Rifle 20
+End
+Normal+Rifle 21
+End
+Normal+Rifle 22
+End
+Normal+Rifle 23
+End
+Normal+Rifle 24
+End
+Normal+Rifle 25
+End
+Normal+Rifle 26
+End
+Normal+Rifle 27
+End
+Normal+Rifle 28
+End
+Normal+Rifle 29
+End

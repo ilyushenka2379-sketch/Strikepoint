@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS recovery_codes (uid INTEGER PRIMARY KEY, digest TEXT NOT NULL);

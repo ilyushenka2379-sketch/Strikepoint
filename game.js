@@ -1038,3 +1038,41 @@ function togglePhoto159(){if(photo159){const p=photo159;for(const [el,v] of p.st
 function photoTick159(now,dt){if(photo159&&(!active||paused||netOnline||netSocket)){togglePhoto159();}photoUI159.style.display=active&&!paused&&!netOnline&&!netSocket&&health>0&&['training','explore'].includes(matchMode)?'flex':'none';enter159.textContent=photo159?'Выйти из камеры':'📷 Камера';hide159.hidden=speed159.hidden=!photo159;if(!photo159)return false;legs159.visible=false;pitch=T.MathUtils.clamp(pitch,-1.55,1.55);photoCam159.rotation.set(pitch,yaw,0,'YXZ');photoCam159.aspect=camera.aspect;photoCam159.updateProjectionMatrix();const v=new T.Vector3(joy[0]+(keys.KeyD?1:0)-(keys.KeyA?1:0),0,joy[1]+(keys.KeyS?1:0)-(keys.KeyW?1:0));if(v.length()>1)v.normalize();v.applyQuaternion(photoCam159.quaternion);v.y+=(jump||keys.Space?1:0)-(keys.ControlLeft||keys.KeyQ?1:0);photoCam159.position.addScaledVector(v,dt*photo159.speed);renderer.render(scene,photoCam159);return true;}
 window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)togglePhoto159();if(e.code==='KeyH'&&photo159&&!e.repeat){photo159.hidden=!photo159.hidden;applyPhotoHUD159();}});
 const render159=renderer.render.bind(renderer);let legsAt159=performance.now();renderer.render=function(sc,cam){if(sc===scene&&cam===camera){const n=performance.now();legsTick159(Math.min(.05,(n-legsAt159)/1000));legsAt159=n;}return render159(sc,cam);};
+
+// 1.0.60: independent Source first-person viewmodels for bot spectators.
+// Keep the procedural spectator as a fallback until the original GLB is ready.
+const spectatorSource160=new T.Group();camera.add(spectatorSource160);spectatorSource160.visible=false;
+const spectatorCache160=new Map();let spectatorState160=null,spectatorAt160=0;
+function loadSpectator160(id){
+ if(!spectatorCache160.has(id))spectatorCache160.set(id,new GLTFLoader().loadAsync('assets/classic/weapons/'+id+'.glb').then(g=>{
+  const model=g.scene;model.scale.setScalar(.0254);model.quaternion.setFromRotationMatrix(new T.Matrix4().set(0,-1,0,0,0,0,1,0,-1,0,0,0,0,0,0,1));
+  model.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});
+  const e={model,mixer:new T.AnimationMixer(model),clips:g.animations,action:null};
+  e.mixer.addEventListener('finished',ev=>{if(ev.action===e.action)classicPlay(e,/idle/i,true);});return e;
+ }).catch(err=>{console.warn('Spectator Source model unavailable',id,err);return null;}));
+ return spectatorCache160.get(id);
+}
+function resetSpectator160(){if(spectatorState160?.entry)spectatorState160.entry.mixer.stopAllAction();spectatorState160=null;spectatorSource160.clear();spectatorSource160.visible=false;}
+const clearBefore160=clear19;clear19=function(){resetSpectator160();return clearBefore160();};
+const renderBefore160=renderer.render.bind(renderer);
+renderer.render=function(sc,cam){
+ if(sc!==scene||cam!==camera)return renderBefore160(sc,cam);
+ const now=performance.now(),dt=Math.min(.1,Math.max(0,(now-spectatorAt160)/1000));spectatorAt160=now;
+ const b=watched19,d=b?.userData;
+ if(!active||health>0||!b||!specGun19?.visible||death32||photo159){if(spectatorState160)resetSpectator160();return renderBefore160(sc,cam);}
+ const name=d.soundWeapon||(d.team==='CT'?'USP-S':'Glock-18'),id=classicModels[name];
+ if(!id){if(spectatorState160)resetSpectator160();return renderBefore160(sc,cam);}
+ if(spectatorState160?.bot!==b||spectatorState160?.id!==id){
+  resetSpectator160();const s={bot:b,id,entry:null,mag:d.mag18,reload:0,inspect:0};spectatorState160=s;
+  loadSpectator160(id).then(e=>{if(!e||spectatorState160!==s)return;s.entry=e;e.mixer.stopAllAction();spectatorSource160.add(e.model);classicPlay(e,/idle/i,true);classicPlay(e,/draw|deploy/i);});
+ }
+ const s=spectatorState160,e=s.entry;if(!e)return renderBefore160(sc,cam);
+ const reloading=d.reload18>now,inspecting=d.inspect159>now;
+ if(reloading&&s.reload!==d.reload18){s.reload=d.reload18;classicPlay(e,/start_reload|reload/i,false,Math.max(.1,(d.reload18-now)/1000));}
+ else if(!reloading&&Number.isFinite(s.mag)&&d.mag18<s.mag){classicPlay(e,/shoot|fire|attack/i);}
+ else if(!reloading&&inspecting&&s.inspect!==d.inspect159){s.inspect=d.inspect159;classicPlay(e,/lookat0?1$|inspect/i,false,Math.max(.1,(d.inspect159-now)/1000));}
+ else if(!reloading&&s.reload){s.reload=0;classicPlay(e,/idle/i,true);}
+ s.mag=d.mag18;e.mixer.update(dt);
+ const old=specGun19.visible;specGun19.visible=false;spectatorSource160.visible=true;
+ try{return renderBefore160(sc,cam);}finally{spectatorSource160.visible=false;specGun19.visible=old;}
+};

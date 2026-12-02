@@ -28,3 +28,17 @@
 #shop #buybalance14{font-size:clamp(14px,2.4vw,25px);color:#a7e98c}
 #shop #buybalance14:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;background:url('assets/classic61/ico_dolar.png') center/contain no-repeat;margin-right:.3em}
 @media(max-width:600px) and (orientation:portrait){#shop #buyLayout136{grid-template-columns:1fr!important}#shop #buyActor136{display:none!important}#shop #buycards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 1.0.63 — actual roster and timer layout */
+#hud #clock{display:none!important}
+#matchHUD163{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;justify-content:center;gap:2px;z-index:10;pointer-events:none;color:white;font:bold clamp(11px,2.7vh,21px) Arial;text-shadow:0 1px 3px #000;--av:min(5.1vw,7vh,44px)}
+#matchHUD163 .roster163{display:flex;align-items:center;gap:2px;min-width:calc(var(--av)*5 + 8px);padding:3px;background-size:100% 100%;background-repeat:no-repeat}
+#matchHUD163 .t163{justify-content:flex-end;background-image:url('assets/classic61/tr_grad.png')}
+#matchHUD163 .ct163{justify-content:flex-start;background-image:url('assets/classic61/ct_grad.png')}
+#matchHUD163 .avatar163{width:var(--av);height:var(--av);display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff55;background:#25323d;color:white;font-size:clamp(8px,2vh,15px)}
+#matchHUD163 .t163 .avatar163{background:#78663e}#matchHUD163 .avatar163 img{width:100%;height:100%;object-fit:cover}#matchHUD163 .dead163{opacity:.35;filter:grayscale(1)}#matchHUD163 .self163{border-color:#b9ff9d}
+#matchHUD163 .center163{min-width:clamp(65px,10vw,110px);display:grid;grid-template-rows:1fr 1fr;background:#293b52;border:1px solid #8794a8;text-align:center;line-height:1.15}
+#matchHUD163 .time163{padding:2px 4px;border-bottom:1px solid #8794a8;font-variant-numeric:tabular-nums}#matchHUD163 .bomb163{color:#ff6666}#matchHUD163 .scores163{display:grid;grid-template-columns:1fr 1fr}#matchHUD163 .scoreT163{color:#f0d494;border-right:1px solid #8794a8}#matchHUD163 .scoreCT163{color:#b5ddff}
+#hud #tab163{top:8px!important;left:16%!important;right:auto!important;bottom:auto!important;transform:none!important;width:clamp(35px,6vw,65px)!important;height:clamp(24px,6vh,40px)!important;border-radius:4px!important;font-size:clamp(10px,2vh,15px);z-index:40!important}
+#photo163{top:8px!important;left:auto!important;right:13%!important;transform:none!important;flex-direction:column;align-items:flex-end;gap:3px!important}#photo163 button{font-size:clamp(10px,2vh,14px);padding:5px 8px!important;min-height:24px}
+#hud.editing #matchHUD163{display:none}
+@media(max-width:600px) and (orientation:portrait){#matchHUD163{top:52px;--av:6vw}#hud #tab163{left:25%!important}#photo163{right:20%!important}}

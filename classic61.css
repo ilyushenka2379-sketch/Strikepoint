@@ -13,3 +13,18 @@
 #hud #buy{background:#171717b8 url('assets/classic61/ico_buyzone.png') center/55% no-repeat!important;font-size:0}
 .classicBoard61{background:#171717f5 url('assets/classic61/tabscore_bg.png') center/100% 100% no-repeat!important;border:1px solid #888}.classicBoard61 td,.classicBoard61 th{padding:5px;border-bottom:1px solid #ffffff20}.classicBoard61 table:nth-of-type(1){background:#28485c55}.classicBoard61 table:nth-of-type(2){background:#78633955}.classicAvatar61{width:25px;height:25px;vertical-align:middle;margin-right:8px}.classicSpec61{background:#202020 url('assets/classic61/player_bg.png') center/100% 100% no-repeat!important;border:1px solid #777}
 #roundBanner{background:#181818ed!important}#roundBanner[data-team="CT"]{background:linear-gradient(#29485e,#141414)!important}#roundBanner[data-team="T"]{background:linear-gradient(#695a30,#141414)!important}
+/* 1.0.62: actual layout change, not just a tint. */
+#shop:not([hidden]){display:flex!important;inset:0!important;background:#101110!important;gap:4px!important;padding:2vh 3vw!important;box-sizing:border-box}
+#shop #buyLayout136{display:grid!important;grid-template-columns:minmax(0,4fr) minmax(0,1fr)!important;align-items:stretch;gap:1vw;min-height:0}
+#shop #buyActor136{display:flex!important;background:linear-gradient(180deg,#35536b55,transparent);border:1px solid #53697b;min-height:0}
+#shop.gold #buyActor136{background:linear-gradient(180deg,#8b774755,transparent);border-color:#8b7747}
+#shop #buyPortrait136:not([hidden]){display:block!important;max-height:100%;height:100%;width:100%;object-fit:contain;min-height:0;flex:1}
+#shop #buycards{max-height:none!important;align-content:start!important;grid-template-columns:repeat(5,minmax(0,1fr));overflow:auto;min-height:0;padding:4px!important}
+#shop #buycards section{gap:3px;background:#1119;padding:3px}
+#shop #buycards h4{background:#242424;color:#eee;padding:5px 0;font-size:clamp(8px,1.2vw,15px)}
+#shop #buycards .tile14{min-height:clamp(45px,12vh,100px);font-size:clamp(9px,1.2vw,15px);gap:0;justify-content:center}
+#shop #buycards .sil14{height:clamp(26px,8vh,70px);width:100%}
+#shop #closebuy{align-self:flex-end;width:clamp(110px,22vw,260px);height:clamp(26px,5vh,48px);background:#101010 url('assets/classic61/bm_cancel.png') center/contain no-repeat!important;color:transparent!important}
+#shop #buybalance14{font-size:clamp(14px,2.4vw,25px);color:#a7e98c}
+#shop #buybalance14:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;background:url('assets/classic61/ico_dolar.png') center/contain no-repeat;margin-right:.3em}
+@media(max-width:600px) and (orientation:portrait){#shop #buyLayout136{grid-template-columns:1fr!important}#shop #buyActor136{display:none!important}#shop #buycards{grid-template-columns:repeat(3,minmax(0,1fr))}}

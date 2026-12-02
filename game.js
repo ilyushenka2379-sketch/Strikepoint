@@ -500,7 +500,7 @@ function climb49(p,wish,dt,height){if(loadedMap!=='mirage'||wish.lengthSq()<.1||
 
 
 function protect45(n,head=false){if(!armor45||(head&&!helmet45))return n;let absorbed=Math.min(armor45,Math.floor(n*.5));armor45-=absorbed;return n-absorbed;}
-function hud45(){ const status115=$('status');const value115=`+ ${health}   ◈ ${armor45}${helmet45?' ⛑':''}${kit45?'  KIT':''}`;if(status115.textContent!==value115)status115.textContent=value115;const ammo115=slot<3?`${ammo} / ${reserve45[slot]||0}`:slot===5?'C4':slot===4?(grenadeSelected||'—'):'НОЖ';if(ammoHud45.textContent!==ammo115)ammoHud45.textContent=ammo115;}
+function hud45(){ const status115=$('status');const value115=`${health}|${armor45}|${helmet45}|${kit45}`;if(status115.dataset.classic!==value115){status115.dataset.classic=value115;status115.innerHTML=`<img src="assets/classic61/ico_health.png" alt="HP"> ${health} <img src="assets/classic61/${helmet45?'ico_armorhelm':'ico_armor'}.png" alt="Armor"> ${armor45}${kit45?' KIT':''}`;}const ammo115=slot<3?`${ammo} / ${reserve45[slot]||0}`:slot===5?'C4':slot===4?(grenadeSelected||'—'):'НОЖ';if(ammoHud45.textContent!==ammo115)ammoHud45.textContent=ammo115;}
 const ammoHud45=document.createElement('div');ammoHud45.style.cssText='position:absolute;right:16px;bottom:10px;background:#0008;color:white;padding:7px 12px;font:bold 20px monospace;pointer-events:none;z-index:90';$('hud').append(ammoHud45);$('status').style.cssText='position:absolute;left:15px;bottom:10px;top:auto;background:#0008;padding:7px 12px;font:bold 20px monospace;pointer-events:none';coords43.style.bottom='48px';
 
 // 4.6: independent grenade touch controls and actor action props.
@@ -1076,3 +1076,9 @@ renderer.render=function(sc,cam){
  const old=specGun19.visible;specGun19.visible=false;spectatorSource160.visible=true;
  try{return renderBefore160(sc,cam);}finally{spectatorSource160.visible=false;specGun19.visible=old;}
 };
+
+// Classic UI 1.0.61: presentation only; existing round clock and team selection remain intact.
+board31.classList.add('classicBoard61');spec19.classList.add('classicSpec61');ammoHud45.classList.add('classicAmmo61');
+function botAvatar61(cell,side){if(!cell||cell.querySelector('img'))return;const im=document.createElement('img');im.className='classicAvatar61';im.src='assets/classic61/'+(side==='T'?'avatar_default-t_64':'avatar_default_64')+'.png';im.alt='';cell.prepend(im);}
+const renderOld61=render31;render31=function(){renderOld61();if(netOnline)return;for(const [i,t] of [...board31.querySelectorAll('table')].entries())for(const row of t.querySelectorAll('tbody tr'))if(row.cells[0]?.textContent.startsWith('BOT '))botAvatar61(row.cells[0],i===0?'CT':'T');};
+const netBoardOld61=netBoard102;netBoard102=function(){netBoardOld61();for(const [i,t] of [...board31.querySelectorAll('table')].entries()){const side=i===0?'CT':'T';const roster=netRoster.filter(p=>p.team===side);[...t.rows].forEach((r,j)=>{if(roster[j]?.bot)botAvatar61(r.cells[0],side);});}};

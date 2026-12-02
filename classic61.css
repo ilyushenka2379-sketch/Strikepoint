@@ -1,0 +1,15 @@
+/* Browser adaptation of supplied VGUI resources; clock and team selection untouched. */
+#menu nav button:hover,#pause button:hover,#loadout button:hover,#inventory button:hover,#store button:hover{background:#304b36;border-color:#79a879}
+#menu .panel:not(#home),#pause section{background:#171717f2;border:1px solid #777;border-radius:3px}
+#shop{background:linear-gradient(110deg,#141414f7,#242424f0)!important;padding:2vh 2vw!important}
+#shop #buycards{background:#181818 url('assets/classic61/main_bm.png') center/100% 100% no-repeat;gap:6px;border:1px solid #777}
+#shop .tile14{background: #344c60 url('assets/classic61/item_bg_ct.png') center/100% 100% no-repeat!important;border:1px solid #91a6b5!important;border-radius:3px;min-height:clamp(34px,9vh,75px)}
+#shop.gold .tile14{background:#756942 url('assets/classic61/item_bg_tr.png') center/100% 100% no-repeat!important;border-color:#b4a47b!important}
+#shop .tile14:not(:disabled):hover,#shop .tile14:not(:disabled):focus-visible{background:#314b35 url('assets/classic61/item_bg_green.png') center/100% 100% no-repeat!important;border-color:#9cda99!important}
+#shop .tile14:disabled{opacity:.42}#shop h4{border-bottom:1px solid #777;text-transform:uppercase;letter-spacing:.03em}
+#shop #closebuy{background:#171717;border:1px solid #888;border-radius:2px;min-width:120px}#shop #closebuy:hover{background:#304b36}
+#hud #status img{width:1em;height:1em;object-fit:contain;vertical-align:middle;margin:0 .15em 0 .35em}#hud #status img:first-child{margin-left:0}
+#hud #cash:before,.classicAmmo61:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;margin-right:.35em;background:center/contain no-repeat}#hud #cash:before{background-image:url('assets/classic61/ico_dolar.png')} .classicAmmo61:before{background-image:url('assets/classic61/ico_bullet.png')}
+#hud #buy{background:#171717b8 url('assets/classic61/ico_buyzone.png') center/55% no-repeat!important;font-size:0}
+.classicBoard61{background:#171717f5 url('assets/classic61/tabscore_bg.png') center/100% 100% no-repeat!important;border:1px solid #888}.classicBoard61 td,.classicBoard61 th{padding:5px;border-bottom:1px solid #ffffff20}.classicBoard61 table:nth-of-type(1){background:#28485c55}.classicBoard61 table:nth-of-type(2){background:#78633955}.classicAvatar61{width:25px;height:25px;vertical-align:middle;margin-right:8px}.classicSpec61{background:#202020 url('assets/classic61/player_bg.png') center/100% 100% no-repeat!important;border:1px solid #777}
+#roundBanner{background:#181818ed!important}#roundBanner[data-team="CT"]{background:linear-gradient(#29485e,#141414)!important}#roundBanner[data-team="T"]{background:linear-gradient(#695a30,#141414)!important}
